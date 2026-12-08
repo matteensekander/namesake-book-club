@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namesake Book Club</title>
+<meta name="description" content="Group 5 book project on Jhumpa Lahiri's The Namesake: quotes, reflection, song, historical context, and works cited.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Source+Sans+3:wght@400;600&family=Noto+Serif+Bengali:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --ink:#3b2416;          /* espresso brown */
+  --paper:#f2e4cb;        /* warm tan, like sun-baked clay */
+  --paper-2:#e4cfa9;      /* deeper sand */
+  --camel:#d4b088;        /* light camel brown */
+  --caramel:#b07b4a;      /* caramel brown */
+  --latte:#a8875f;        /* light latte brown, secondary text and rules */
+  --text:#3b2416;
+  --muted:#7a5a40;        /* readable light brown on tan */
+  --accent:#c8702a;       /* saffron-terracotta, decorative */
+  --accent-ink:#8c3517;   /* brick red for text (AA on tan) */
+  --card:#fbf3e3;
+  --line:rgba(176,123,74,.45);
+  --shadow:0 10px 28px rgba(59,36,22,.16);
+  --decal:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><path d='M30 6c10 0 18 9 16 20-2 12-10 14-14 10-3-3 0-8 4-6 3 2 2 6-1 6-6 0-12-6-12-14 0-10 7-16 7-16z' fill='none' stroke='%238c3517' stroke-width='2'/><circle cx='30' cy='30' r='3' fill='%23c8702a'/></svg>");
+  --diamonds:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='10'><path d='M10 0 20 5 10 10 0 5z' fill='%23c8702a' opacity='.55'/></svg>");
+  --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bengali:"Noto Serif Bengali", "Source Serif 4", Georgia, serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#f1e4cc;
+    --paper:#2a1b12;      /* deep espresso */
+    --paper-2:#3a2619;
+    --camel:#8a6444;
+    --caramel:#c99462;
+    --latte:#c4a382;
+    --text:#f1e4cc;
+    --muted:#cdb496;
+    --accent:#e0883a;     /* saffron */
+    --accent-ink:#f0a070; /* light terracotta for text */
+    --card:#34221a;
+    --line:rgba(241,228,204,.2);
+    --shadow:0 10px 28px rgba(0,0,0,.4);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#f1e4cc; --paper:#2a1b12; --paper-2:#3a2619; --camel:#8a6444; --caramel:#c99462; --latte:#c4a382; --text:#f1e4cc;
+  --muted:#cdb496; --accent:#e0883a; --accent-ink:#f0a070; --card:#34221a;
+  --line:rgba(241,228,204,.2); --shadow:0 10px 28px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:1.0625rem;line-height:1.65}
+body::after{ /* paper grain */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+img,svg{max-width:100%}
+a{color:var(--accent-ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);color:var(--text);line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,7vw,5rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700}
+h3{font-size:1.3rem;font-weight:600}
+p{margin:0 0 1em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 12px;border-radius:6px;z-index:100}
+.skip:focus{left:8px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+section{position:relative;padding:clamp(72px,12vw,130px) 0}
+.eyebrow{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);font-weight:600;margin-bottom:.6em}
+.lede{font-size:1.2rem;color:var(--muted)}
+
+/* ---------- Navigation ---------- */
+nav.site{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.site ul{list-style:none;margin:0;padding:10px 12px;display:flex;gap:6px;overflow-x:auto;justify-content:center;flex-wrap:wrap}
+nav.site a{display:inline-block;padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--text);font-size:.95rem;white-space:nowrap;position:relative}
+nav.site a[aria-current="true"]{background:var(--accent);color:#1f2a36}
+.side{display:none}
+@media (min-width:1100px){
+  nav.site{display:none}
+  .side{display:block;position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:40}
+  .side ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+  .side a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);font-size:.9rem}
+  .side a::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid var(--muted);transition:all .4s}
+  .side a[aria-current="true"]{color:var(--text)}
+  .side a[aria-current="true"]::before{background:var(--accent);border-color:var(--accent);transform:scale(1.5)}
+}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--paper-2),var(--paper) 70%)}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero.no-webgl #hero-canvas{display:none}
+.hero.no-webgl{background:linear-gradient(160deg,var(--paper) 0%,var(--paper-2) 45%,color-mix(in srgb,var(--accent) 25%,var(--paper)) 100%)}
+.hero-copy{position:relative;z-index:2;padding:0 16px;max-width:900px;pointer-events:none}
+.hero-copy .byline{color:var(--muted);font-family:var(--serif);font-style:italic;font-size:1.15rem}
+.hero-copy h1{margin-bottom:.2em}
+.hero-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+
+/* ---------- Overview ---------- */
+.members{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;list-style:none;padding:0}
+.members li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.95rem}
+
+/* ---------- Journey path ---------- */
+.journey{position:relative;height:150px;margin:0 auto;max-width:820px}
+.journey svg{width:100%;height:100%;overflow:visible}
+.journey .path-glow{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 6px var(--accent))}
+.journey .path-base{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:2 7;stroke-linecap:round}
+.journey .node{fill:var(--paper);stroke:var(--accent-ink);stroke-width:2}
+.journey text{font-family:var(--serif);font-size:15px;fill:var(--muted)}
+.journey .caption{font-family:var(--serif);font-style:italic;fill:var(--muted);font-size:14px}
+
+/* ---------- Quotes ---------- */
+.quote{margin:0 0 18px;padding:28px 26px;background:var(--card);border-left:5px solid var(--accent);border-radius:10px;box-shadow:var(--shadow)}
+.quote blockquote{margin:0 0 14px;font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,3vw,1.7rem);line-height:1.4;color:var(--text)}
+.quote .cite{font-size:.95rem;color:var(--muted)}
+.quote .page{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--accent) 22%,transparent) 6px 12px);padding:0 6px;border-radius:4px;color:var(--text);font-weight:600}
+.analysis{margin-top:18px;padding:18px 20px;border-radius:10px;background:var(--camel);background:color-mix(in srgb,var(--camel) 45%,var(--paper-2))}
+.placeholder{background:color-mix(in srgb,var(--accent) 22%,transparent);border:1px dashed var(--accent-ink);border-radius:6px;padding:2px 8px;color:var(--text)}
+.word{display:inline-block;will-change:opacity,transform}
+
+/* ---------- Reflection cards ---------- */
+.cards{display:grid;gap:22px;margin-top:24px}
+@media (min-width:760px){.cards{grid-template-columns:1fr 1fr}.cards .wide{grid-column:1/-1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow);transform-style:preserve-3d;transition:box-shadow .5s ease}
+.card .who{font-weight:600;color:var(--accent-ink);margin-bottom:.4em}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .card{transition:transform .5s ease, box-shadow .5s ease}
+  .card:hover{box-shadow:0 22px 44px rgba(31,42,54,.2)}
+}
+
+/* ---------- Song / history ---------- */
+.ambient{position:relative;isolation:isolate}
+.ambient::before{content:"";position:absolute;inset:-10%;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(40% 35% at 20% 30%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%),
+    radial-gradient(35% 30% at 80% 70%,color-mix(in srgb,var(--accent-ink) 16%,transparent),transparent 70%);
+  animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.06)}}
+.panel{background:color-mix(in srgb,var(--card) 92%,transparent);border-radius:16px;padding:clamp(22px,4vw,40px);box-shadow:var(--shadow)}
+.video-link{display:block;margin:20px 0;padding:18px;border-radius:12px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:var(--text)}
+.video-link strong{display:block;font-family:var(--serif);font-size:1.15rem}
+.video-link span{color:var(--muted);font-size:.95rem;word-break:break-all}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.98rem;color:var(--muted)}
+.dl dt{font-weight:600;color:var(--text)}
+.dl dd{margin:0}
+
+/* ---------- Works cited ---------- */
+.works p{padding-left:2em;text-indent:-2em;margin:0 0 .9em;font-size:1rem;overflow-wrap:anywhere}
+
+/* ---------- Overview extras ---------- */
+.sub{font-family:var(--sans);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 10px}
+.facts{display:grid;grid-template-columns:1fr;gap:10px;margin:22px 0 0;padding:0}
+@media (min-width:600px){.facts{grid-template-columns:repeat(4,1fr)}}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.facts dt{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);font-weight:600}
+.facts dd{margin:4px 0 0;font-family:var(--serif);font-size:1.05rem;color:var(--text)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(5,1fr)}}
+.tiles a{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--text);font-family:var(--serif);font-weight:600;font-size:1.05rem;transition:transform .3s ease,border-color .3s ease}
+.tiles a span{font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;color:var(--accent-ink)}
+.tiles a:hover{transform:translateY(-3px);border-color:var(--accent)}
+.hero-copy h1::after{content:"";display:block;width:64px;height:3px;margin:18px auto 14px;background:var(--accent);border-radius:2px}
+
+/* ---------- Indian-inspired decals ---------- */
+.script{font-family:var(--bengali);font-size:clamp(1.3rem,3vw,1.8rem);color:var(--accent-ink);margin:0 0 .4em;letter-spacing:.04em}
+.quote,.card{position:relative}
+.quote::after,.card::after{content:"";position:absolute;top:12px;right:12px;width:46px;height:46px;background:var(--decal) center/contain no-repeat;opacity:.5;pointer-events:none}
+.quote{border-left-color:var(--accent-ink)}
+.panel{position:relative;border:1px solid var(--line)}
+.panel::before{content:"";display:block;height:10px;margin:0 0 18px;background:var(--diamonds) center/20px 10px repeat-x}
+.panel::after{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:10px;pointer-events:none}
+.card{border-top:3px solid var(--caramel);border-color:var(--line)}
+.members li{background:color-mix(in srgb,var(--accent) 16%,var(--card));border-color:var(--accent)}
+.facts div{border-top:3px solid var(--caramel)}
+.tiles a{border-bottom:3px solid var(--accent)}
+.hero-copy h1::after{background:var(--accent)}
+footer{background:var(--paper-2);border-top:3px solid var(--caramel)}
+
+/* ---------- Filigree borders, woven bands and side strips ---------- */
+:root{
+  --c-tl:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><g fill='none' stroke='%238c3517' stroke-width='1.8' stroke-linecap='round'><path d='M3 58V16Q3 3 16 3H58'/><path d='M12 27c-5-6 0-13 6-10 5 3 2 9-1 8'/><path d='M24 9c4 3 6 8 2 11'/><path d='M9 40c-3 4 1 8 5 6'/></g><circle cx='9' cy='9' r='2.6' fill='%23c8702a'/><path d='M17 17c3-4 9-2 8 3-1 4-6 4-6 0' fill='%23c8702a' opacity='.85'/></svg>"); --c-tr:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><g transform='translate(60 0) scale(-1 1)'><g fill='none' stroke='%238c3517' stroke-width='1.8' stroke-linecap='round'><path d='M3 58V16Q3 3 16 3H58'/><path d='M12 27c-5-6 0-13 6-10 5 3 2 9-1 8'/><path d='M24 9c4 3 6 8 2 11'/><path d='M9 40c-3 4 1 8 5 6'/></g><circle cx='9' cy='9' r='2.6' fill='%23c8702a'/><path d='M17 17c3-4 9-2 8 3-1 4-6 4-6 0' fill='%23c8702a' opacity='.85'/></g></svg>"); --c-bl:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><g transform='translate(0 60) scale(1 -1)'><g fill='none' stroke='%238c3517' stroke-width='1.8' stroke-linecap='round'><path d='M3 58V16Q3 3 16 3H58'/><path d='M12 27c-5-6 0-13 6-10 5 3 2 9-1 8'/><path d='M24 9c4 3 6 8 2 11'/><path d='M9 40c-3 4 1 8 5 6'/></g><circle cx='9' cy='9' r='2.6' fill='%23c8702a'/><path d='M17 17c3-4 9-2 8 3-1 4-6 4-6 0' fill='%23c8702a' opacity='.85'/></g></svg>"); --c-br:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><g transform='translate(60 60) scale(-1 -1)'><g fill='none' stroke='%238c3517' stroke-width='1.8' stroke-linecap='round'><path d='M3 58V16Q3 3 16 3H58'/><path d='M12 27c-5-6 0-13 6-10 5 3 2 9-1 8'/><path d='M24 9c4 3 6 8 2 11'/><path d='M9 40c-3 4 1 8 5 6'/></g><circle cx='9' cy='9' r='2.6' fill='%23c8702a'/><path d='M17 17c3-4 9-2 8 3-1 4-6 4-6 0' fill='%23c8702a' opacity='.85'/></g></svg>");
+  --band:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='14'><rect width='24' height='14' fill='%238c3517'/><path d='M12 2 16 7 12 12 8 7z' fill='%23f2e4cb'/><circle cx='2' cy='7' r='1.3' fill='%23f2e4cb'/><circle cx='22' cy='7' r='1.3' fill='%23f2e4cb'/><path d='M0 .8H24M0 13.2H24' stroke='%23f2e4cb' stroke-width='.8'/></svg>");
+  --side:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='24'><rect width='16' height='24' fill='%238c3517'/><path d='M8 4 12 8 8 12 4 8z' fill='%23f2e4cb'/><circle cx='8' cy='18' r='1.4' fill='%23c8702a'/><path d='M.8 0V24M15.2 0V24' stroke='%23f2e4cb' stroke-width='.8'/></svg>");
+}
+.quote,.card,.panel{
+  background-color:var(--card);
+  background-image:var(--c-tl),var(--c-tr),var(--c-bl),var(--c-br);
+  background-repeat:no-repeat;
+  background-size:46px 46px;
+  background-position:top left,top right,bottom left,bottom right;
+}
+.quote::after,.card::after{display:none}
+.panel{padding:clamp(34px,5vw,50px)}
+.panel{background-color:color-mix(in srgb,var(--card) 88%,var(--camel))}
+.panel::before{height:14px;margin:0 0 20px;background:var(--band) repeat-x center/24px 14px}
+.band{height:14px;background:var(--band) repeat-x center/24px 14px;margin:0}
+.edge{display:none;position:fixed;top:0;bottom:0;width:16px;background:var(--side) repeat-y center top/16px 24px;z-index:30;pointer-events:none}
+.edge-l{left:0}
+.edge-r{right:0}
+@media (min-width:1100px){.edge{display:block}}
+@media (max-width:1099px){.side{display:none}}
+
+/* ---------- Bengali calligraphy throughout ---------- */
+section{overflow:hidden}
+.bn{font-family:var(--bengali);font-size:1.15em;letter-spacing:.02em;color:var(--accent-ink);text-transform:none;font-weight:700}
+.wm{position:absolute;right:3%;top:4%;font-family:var(--bengali);font-size:clamp(7rem,22vw,15rem);line-height:1;color:var(--caramel);opacity:.13;pointer-events:none;user-select:none;z-index:0;white-space:nowrap}
+.wrap,.panel{position:relative;z-index:1}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4em}
+.card .who .bn{font-size:1.05em}
+.quote{overflow:hidden}
+.quote blockquote::before{content:"“";display:none}
+.script{font-size:clamp(1.6rem,4vw,2.2rem)}
+
+/* ---------- Footer ---------- */
+footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+/* ---------- Custom cursor (desktop only) ---------- */
+.cursor{display:none}
+@media (hover:hover) and (pointer:fine){
+  body.has-cursor{cursor:none}
+  body.has-cursor a,body.has-cursor button{cursor:none}
+  .cursor{display:block;position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--accent);pointer-events:none;z-index:200;mix-blend-mode:difference;transition:width .25s,height .25s,margin .25s}
+  .cursor.big{width:44px;height:44px;margin:-22px 0 0 -22px}
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .cursor{display:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#overview">Skip to content</a>
+<div class="edge edge-l" aria-hidden="true"></div>
+<div class="edge edge-r" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- Navigation: side rail on wide screens, top row on phones -->
+<nav class="site" aria-label="Sections">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#quotes">Quotes</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#song">Song</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#works-cited">Works Cited</a></li>
+  </ul>
+</nav>
+<nav class="side" aria-label="Sections, wide screens">
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#quotes">Quotes</a></li>
+    <li><a href="#reflection">Reflection</a></li>
+    <li><a href="#song">Song</a></li>
+    <li><a href="#history">History</a></li>
+    <li><a href="#works-cited">Works Cited</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- ============ HERO / OVERVIEW ============ -->
+  <header class="hero" id="top">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <p class="eyebrow">Group 5 · Book Project</p>
+      <h1>The Namesake</h1>
+      <p class="script" lang="bn" aria-label="Gogol and Nikhil, written in Bengali">গোগোল · নিখিল</p>
+      <p class="byline">by Jhumpa Lahiri (Boston: Houghton Mifflin, 2003)</p>
+    </div>
+    <div class="hero-cue" aria-hidden="true">Scroll</div>
+  </header>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <section id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <span class="wm" aria-hidden="true" lang="bn">নাম</span>
+      <p class="eyebrow">Overview <span class="bn" lang="bn">· নাম</span></p>
+      <h2 id="overview-title">Two names, one family</h2>
+      <p class="lede">The novel follows Gogol Ganguli, the American-born son of Bengali immigrants Ashoke and Ashima, as he moves between his family's inherited identity and the life he builds for himself in the United States. Lahiri writes about naming, belonging, and the quiet distance that grows between parents and children. Gogol is named after the Russian writer Nikolai Gogol, a name his father chose because of a book he was reading during a train accident.</p>
+      <dl class="facts">
+        <div><dt>Author</dt><dd>Jhumpa Lahiri</dd></div>
+        <div><dt>Published</dt><dd>Houghton Mifflin, 2003</dd></div>
+        <div><dt>Main character</dt><dd>Gogol Ganguli</dd></div>
+        <div><dt>Parents</dt><dd>Ashoke and Ashima</dd></div>
+      </dl>
+      <h3 class="sub">The group</h3>
+      <ul class="members" aria-label="Group members">
+        <li>Akki</li><li>Ram</li><li>Aaron</li><li>Josh</li><li>Matteen</li>
+      </ul>
+      <h3 class="sub">Jump to</h3>
+      <nav class="tiles" aria-label="Jump to a section">
+        <a href="#quotes"><span>01</span>Quotes</a>
+        <a href="#reflection"><span>02</span>Reflection</a>
+        <a href="#song"><span>03</span>Song</a>
+        <a href="#history"><span>04</span>History</a>
+        <a href="#works-cited"><span>05</span>Works Cited</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Scroll-driven path: Calcutta to Cambridge -->
+  <div class="wrap" aria-hidden="true">
+    <div class="journey" id="journey">
+      <svg viewBox="0 0 820 150" preserveAspectRatio="xMidYMid meet">
+        <path class="path-base" d="M70 110 C 240 0, 580 220, 750 40"/>
+        <path class="path-glow" id="journey-path" d="M70 110 C 240 0, 580 220, 750 40"/>
+        <circle class="node" cx="70" cy="110" r="7"/>
+        <circle class="node" cx="750" cy="40" r="7"/>
+        <text x="70" y="140" text-anchor="middle">Calcutta</text>
+        <text x="750" y="26" text-anchor="middle">Cambridge, MA</text>
+        <text class="caption" x="410" y="136" text-anchor="middle">to travel without moving an inch</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============ QUOTES ============ -->
+  <section id="quotes" aria-labelledby="quotes-title">
+    <div class="wrap">
+      <span class="wm" aria-hidden="true" lang="bn">ঘর</span>
+      <p class="eyebrow">Analysis <span class="bn" lang="bn">· উদ্ধৃতি</span></p>
+      <h2 id="quotes-title">Two quotes</h2>
+      <p class="lede">Each quote is followed by our analysis.</p>
+
+      <article class="quote">
+        <blockquote class="reveal-words">“To travel without moving an inch.”</blockquote>
+        <p class="cite">(Lahiri, page <span class="page">16</span>)</p>
+        <div class="analysis">
+          <p>In this line, Lahiri uses a short, idiomatic phrase that sounds like a casual saying but holds a larger idea. The contradiction between “travel” and “without moving an inch” captures how reading lets Gogol and his family imagine lives beyond the apartment they share. Lahiri keeps the syntax plain and the sentence brief, which mirrors the simple pleasure the characters find in a book. The effect is that the reader feels the same paradox: the family is physically stuck in one place, yet their minds keep reaching somewhere else.</p>
+        </div>
+      </article>
+
+      <article class="quote">
+        <blockquote class="reveal-words">“a place where there was nowhere left to go”</blockquote>
+        <p class="cite">(Lahiri, page <span class="page">187</span>)</p>
+        <div class="analysis">
+          <p>This phrase relies on repetition and a tone of finality. The word “nowhere” repeats the idea of “there” in a way that stresses how far the couple has come, and the phrase “nowhere left to go” makes that journey feel complete and permanent. Lahiri’s sentence structure is long but controlled, letting the clause build slowly until it lands on the final, heavy word. The line shows how her style uses plain language to carry emotional weight about immigration, commitment, and the sense that a family has arrived somewhere it cannot leave.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ REFLECTION ============ -->
+  <section id="reflection" aria-labelledby="reflection-title">
+    <div class="wrap">
+      <span class="wm" aria-hidden="true" lang="bn">মন</span>
+      <p class="eyebrow">Reflection <span class="bn" lang="bn">· প্রতিফলন</span></p>
+      <h2 id="reflection-title">What the book left us with</h2>
+      <div class="cards">
+        <article class="card">
+          <p class="who">Comment 1 <span class="bn" lang="bn">· মন্তব্য</span></p>
+          <p>Gogol’s struggle with his name shows that a name can feel like someone else’s decision until you learn the story behind it. Once he understands that his name comes from a real book and a near-death moment for his father, he begins to see the name as part of his own history rather than a burden.</p>
+        </article>
+        <article class="card">
+          <p class="who">Comment 2 <span class="bn" lang="bn">· মন্তব্য</span></p>
+          <p>The novel treats reading as a way to belong to two worlds at once. The recurring image of travel without leaving home suggests that the characters find freedom in stories, even though their daily life is shaped by the expectations of their families and their new country.</p>
+        </article>
+        <article class="card wide">
+          <p class="who">Discussion question <span class="bn" lang="bn">· প্রশ্ন</span></p>
+          <p>Does Gogol’s eventual acceptance of his name mean he has resolved his identity, or does it only mean he has stopped resisting the people who gave it to him?</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SONG ============ -->
+  <section id="song" class="ambient" aria-labelledby="song-title">
+    <div class="wrap">
+      <div class="panel">
+        <span class="wm" aria-hidden="true" lang="bn">গান</span>
+      <p class="eyebrow">Song <span class="bn" lang="bn">· গান</span></p>
+        <h2 id="song-title">“Paper Planes”</h2>
+        <p class="lede">M.I.A., <em>Kala</em> (2007)</p>
+        <p>“Paper Planes” by M.I.A. is about immigrants being treated as outsiders in Britain and the United States. The song takes on the stereotypes people attach to immigrants, and M.I.A. has described it as a satire of how Western audiences see them. Like <em>The Namesake</em>, it asks who gets to belong and how other people’s expectations shape the way an immigrant is seen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTORICAL CONTEXT ============ -->
+  <section id="history" class="ambient" aria-labelledby="history-title">
+    <div class="wrap">
+      <div class="panel">
+        <span class="wm" aria-hidden="true" lang="bn">ইতিহাস</span>
+      <p class="eyebrow">Historical context <span class="bn" lang="bn">· ইতিহাস</span></p>
+        <h2 id="history-title">The Immigration and Nationality Act of 1965</h2><a class="video-link" href="https://www.loc.gov/item/2021689904/" rel="noopener">
+          <strong>Watch the Library of Congress video</strong>
+          <span>https://www.loc.gov/item/2021689904/</span>
+        </a>
+        <p>The Gangulis’ move to the United States reflects the change that the Immigration and Nationality Act of 1965 brought about. President Lyndon B. Johnson signed the law on October 3, 1965, and it ended the national-origin quotas that had favored European immigrants for decades. Ashima and Ashoke’s arrival at the end of the 1960s came after this shift opened the door to families from India.</p>
+        <p>The Library of Congress video linked above discusses the history of the struggle to end race- and nationality-based immigration before the Act passed. Use it to explain why the law mattered for families like the Gangulis.</p>
+        <dl class="dl">
+          <dt>Signed</dt><dd>October 3, 1965</dd>
+          <dt>Ended</dt><dd>National-origin quotas</dd>
+          <dt>Source</dt><dd>Library of Congress video (linked above)</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORKS CITED ============ -->
+  <section id="works-cited" aria-labelledby="works-title">
+    <div class="wrap">
+      <span class="wm" aria-hidden="true" lang="bn">তথ্যসূত্র</span>
+      <p class="eyebrow">MLA 9 <span class="bn" lang="bn">· তথ্যসূত্র</span></p>
+      <h2 id="works-title">Works Cited</h2>
+      <div class="works">
+        <p>“The Immigration and Nationality Act of 1965.” <em>EBSCO Research Starters</em>, www.ebsco.com/research-starters/history/immigration-and-nationality-act-1965. Accessed 8 Dec. 2026.</p>
+        <p>Lahiri, Jhumpa. <em>The Namesake</em>. Houghton Mifflin, 2003.</p>
+        <p>M.I.A. “Paper Planes.” <em>Kala</em>, XL Recordings, 2007. Accessed 8 Dec. 2026.</p>
+        <p>“The Namesake Quotes.” <em>Goodreads</em>, www.goodreads.com/work/quotes/16171. Accessed 8 Dec. 2026.</p>
+        <p>“The Namesake Quotes.” <em>Quotepark</em>, quotepark.com/works/the-namesake-2938/. Accessed 8 Dec. 2026.</p>
+        <p>Wasem, Ruth. “The Struggle for Fairness: National Origin Quotas and the Immigration Act of 1965.” <em>Library of Congress</em>, 8 Oct. 2015, www.loc.gov/item/2021689904/. Accessed 8 Dec. 2026.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="band" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">Group 5 · The Namesake · Akki, Ram, Aaron, Josh, Matteen</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var isPhone = window.matchMedia("(max-width: 700px)").matches;
+  var hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+  if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+
+  /* ---------- Section nav highlight (works with or without motion) ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.site a, nav.side a"));
+  var sections = ["overview","quotes","reflection","song","history","works-cited"].map(function(id){return document.getElementById(id);});
+  if ("IntersectionObserver" in window) {
+    var navIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        links.forEach(function(a){
+          a.setAttribute("aria-current", a.getAttribute("href") === "#" + e.target.id ? "true" : "false");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach(function(s){ if (s) navIO.observe(s); });
+  }
+
+  /* ---------- Hero: particles that form "Gogol" then "Nikhil" ---------- */
+  var canvas = document.getElementById("hero-canvas");
+  var hero = document.querySelector(".hero");
+  function fallback(){ hero.classList.add("no-webgl"); }
+
+  function webglOK(){
+    try { var c = document.createElement("canvas"); return !!(c.getContext("webgl") || c.getContext("experimental-webgl")); }
+    catch(e){ return false; }
+  }
+
+  var heroState = { running:false, raf:0 };
+  if (!reduce && typeof THREE !== "undefined" && webglOK()) {
+    try { initHero(); } catch(err) { console.error("Hero scene failed:", err); fallback(); }
+  } else {
+    fallback();
+  }
+
+  function sampleText(text, w, h, count){
+    var off = document.createElement("canvas");
+    off.width = w; off.height = h;
+    var ctx = off.getContext("2d");
+    ctx.fillStyle = "#fff";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var size = Math.min(w / (text.length * 0.62), h * 0.5);
+    ctx.font = "700 " + size + "px Georgia, 'Times New Roman', serif";
+    ctx.fillText(text, w / 2, h / 2);
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var pts = [];
+    for (var y = 0; y < h; y += 3) for (var x = 0; x < w; x += 3) {
+      if (data[(y * w + x) * 4 + 3] > 128) pts.push([x, y]);
+    }
+    var out = new Float32Array(count * 3);
+    for (var i = 0; i < count; i++) {
+      var p = pts.length ? pts[Math.floor(Math.random() * pts.length)] : [w / 2, h / 2];
+      out[i*3]   = (p[0] - w / 2) / h * 6;
+      out[i*3+1] = -(p[1] - h / 2) / h * 6;
+      out[i*3+2] = (Math.random() - 0.5) * 0.2;
+    }
+    return out;
+  }
+
+  function initHero(){
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: false, alpha: true });
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.z = 9;
+
+    var COUNT = isPhone ? 1400 : 3200;
+    /* soft glow sprite (cheap bloom) */
+    var glow = document.createElement("canvas"); glow.width = glow.height = 64;
+    var g = glow.getContext("2d"), grd = g.createRadialGradient(32,32,0,32,32,32);
+    grd.addColorStop(0,"rgba(255,235,180,1)"); grd.addColorStop(0.3,"rgba(224,136,58,.5)"); grd.addColorStop(1,"rgba(224,136,58,0)");
+    g.fillStyle = grd; g.fillRect(0,0,64,64);
+    var tex = new THREE.CanvasTexture(glow);
+
+    var geo = new THREE.BufferGeometry();
+    var positions = new Float32Array(COUNT * 3);
+    var scatter = new Float32Array(COUNT * 3);
+    for (var i = 0; i < COUNT * 3; i++) { positions[i] = (Math.random()-0.5)*14; }
+    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+    var mat = new THREE.PointsMaterial({ size: isPhone ? 0.09 : 0.075, map: tex, transparent: true, depthWrite: false,
+      blending: THREE.AdditiveBlending, color: new THREE.Color(0xe0883a), opacity: 0.9 });
+    var points = new THREE.Points(geo, mat);
+    scene.add(points);
+
+    var W = 1024, H = 512;
+    var targets = [sampleText("Gogol", W, H, COUNT), sampleText("Nikhil", W, H, COUNT)];
+    var which = 0, switchAt = performance.now() + 4500;
+    var mouse = { x: 9999, y: 9999 }, mouseW = { x: 0, y: 0 };
+    var t0 = performance.now();
+
+    /* pointer: disturb particles, letting them dissolve and reform */
+    window.addEventListener("pointermove", function(e){
+      var r = canvas.getBoundingClientRect();
+      mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+      mouse.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+    }, { passive: true });
+
+    function resize(){
+      var r = hero.getBoundingClientRect();
+      renderer.setSize(r.width, r.height, false);
+      camera.aspect = r.width / r.height;
+      camera.updateProjectionMatrix();
+      /* keep the word width-fitted on narrow screens */
+      camera.position.z = camera.aspect < 1 ? 13 : 9;
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    function frame(now){
+      heroState.raf = requestAnimationFrame(frame);
+      if (now > switchAt) { which = 1 - which; switchAt = now + 4500; }
+      var tgt = targets[which];
+      var pos = geo.attributes.position.array;
+      var t = (now - t0) / 1000;
+      mouseW.x += (mouse.x * 4 - mouseW.x) * 0.08;
+      mouseW.y += (mouse.y * 3 - mouseW.y) * 0.08;
+      for (var i = 0; i < COUNT; i++) {
+        var ix = i*3, iy = ix+1, iz = ix+2;
+        var tx = tgt[ix], ty = tgt[iy], tz = tgt[iz];
+        var dx = pos[ix] - mouseW.x, dy = pos[iy] - mouseW.y;
+        var d2 = dx*dx + dy*dy;
+        var push = d2 < 0.8 ? (0.8 - d2) * 1.6 : 0;
+        pos[ix] += (tx - pos[ix]) * 0.035 + (dx / (Math.sqrt(d2) + 0.01)) * push * 0.04 + Math.sin(t + i) * 0.0006;
+        pos[iy] += (ty - pos[iy]) * 0.035 + (dy / (Math.sqrt(d2) + 0.01)) * push * 0.04 + Math.cos(t + i) * 0.0006;
+        pos[iz] += (tz - pos[iz]) * 0.035;
+      }
+      geo.attributes.position.needsUpdate = true;
+      points.rotation.y = Math.sin(t * 0.15) * 0.04;
+      renderer.render(scene, camera);
+    }
+
+    /* pause when hero is off screen or the tab is hidden */
+    function start(){ if (!heroState.running && !document.hidden) { heroState.running = true; heroState.raf = requestAnimationFrame(frame); } }
+    function stop(){ if (heroState.running) { cancelAnimationFrame(heroState.raf); heroState.running = false; } }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function(es){ es[0].isIntersecting ? start() : stop(); }).observe(hero);
+    } else { start(); }
+    document.addEventListener("visibilitychange", function(){ document.hidden ? stop() : start(); });
+
+    /* lose the GPU context gracefully */
+    canvas.addEventListener("webglcontextlost", function(e){ e.preventDefault(); stop(); fallback(); }, false);
+  }
+
+  /* ---------- Journey path (scroll-driven, tied to the quote) ---------- */
+  if (hasGSAP && !reduce) {
+    var jp = document.getElementById("journey-path");
+    var len = jp.getTotalLength();
+    gsap.set(jp, { strokeDasharray: len, strokeDashoffset: len });
+    gsap.to(jp, {
+      strokeDashoffset: 0, ease: "none",
+      scrollTrigger: { trigger: "#journey", start: "top 85%", end: "bottom 35%", scrub: 0.6 }
+    });
+  }
+
+  /* ---------- Section reveals ---------- */
+  if (hasGSAP && !reduce) {
+    gsap.utils.toArray("section .eyebrow, section h2, .lede").forEach(function(el){
+      gsap.fromTo(el, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out",
+        immediateRender: false, scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    });
+    gsap.utils.toArray(".quote, .card, .panel, .analysis").forEach(function(el){
+      gsap.fromTo(el, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 1, ease: "power2.out",
+        immediateRender: false, scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+    });
+  }
+
+  /* ---------- Quote word-by-word reveal (under one second) ---------- */
+  document.querySelectorAll(".reveal-words").forEach(function(el){
+    var words = el.textContent.trim().split(/\s+/);
+    el.setAttribute("aria-label", el.textContent.trim());
+    el.innerHTML = words.map(function(w){ return '<span class="word" aria-hidden="true">' + w + '</span>'; }).join(" ");
+    if (hasGSAP && !reduce) {
+      gsap.fromTo(el.querySelectorAll(".word"), { opacity: 0.12, filter: "blur(3px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.35, stagger: 0.03, ease: "power1.out", immediateRender: false,
+          scrollTrigger: { trigger: el, start: "top 88%", once: true } });
+    }
+  });
+
+  /* ---------- Reflection cards: 3D tilt (desktop only) ---------- */
+  if (finePointer && !reduce) {
+    document.querySelectorAll(".card").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(900px) rotateX(" + (-y * 5) + "deg) rotateY(" + (x * 6) + "deg) translateY(-3px)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Custom cursor + magnetic links (desktop only) ---------- */
+  if (finePointer && !reduce) {
+    document.body.classList.add("has-cursor");
+    var cur = document.querySelector(".cursor");
+    var cx = 0, cy = 0, tx = 0, ty = 0;
+    window.addEventListener("pointermove", function(e){ tx = e.clientX; ty = e.clientY; }, { passive: true });
+    (function loop(){
+      cx += (tx - cx) * 0.25; cy += (ty - cy) * 0.25;
+      cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
+      requestAnimationFrame(loop);
+    })();
+    document.querySelectorAll("a, .card").forEach(function(el){
+      el.addEventListener("pointerenter", function(){ cur.classList.add("big"); });
+      el.addEventListener("pointerleave", function(){ cur.classList.remove("big"); el.style.translate = ""; });
+      el.addEventListener("pointermove", function(e){
+        var r = el.getBoundingClientRect();
+        el.style.translate = ((e.clientX - r.left - r.width/2) * 0.06) + "px " + ((e.clientY - r.top - r.height/2) * 0.1) + "px";
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
