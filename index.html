@@ -435,9 +435,11 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
 
   /* ---------- Edit mode: anyone with edit access can rewrite the page text; edits are shared through the page database ---------- */
   (function(){
-    var KEY = "namesake-edits-v2";
+    var KEY = "namesake-edits-v3";
     var SEL = "section p, section h2, section h3, .hero-copy .byline, .members li, .facts dd, .dl dd, footer .wrap";
     /* only plain-text elements, so no links or styled spans are flattened */
+    /* each paragraph keeps the same key even when other paragraphs change */
+    Array.prototype.slice.call(document.querySelectorAll(SEL)).forEach(function(el, n){ el.dataset.k = n; });
     var els = Array.prototype.slice.call(document.querySelectorAll(SEL)).filter(function(el){ return el.children.length === 0; });
     var btn = document.getElementById("edit-toggle");
     var resetBtn = document.getElementById("edit-reset");
@@ -449,11 +451,11 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
 
     /* show this browser's last copy at once; the shared copy replaces it when it loads */
     var saved = store();
-    els.forEach(function(el, i){ if (typeof saved[i] === "string") el.textContent = saved[i]; });
+    els.forEach(function(el, i){ if (typeof saved[el.dataset.k] === "string") el.textContent = saved[el.dataset.k]; });
 
-    function saveShared(i, text){
+    function saveShared(k, text){
       if (!db) { setStatus("Saved in this browser only."); return; }
-      Promise.resolve().then(function(){ return db.doc("edits/" + i).set({ text: text }); }).then(function(){
+      Promise.resolve().then(function(){ return db.doc("v3/" + k).set({ text: text }); }).then(function(){
         setStatus("Saved.");
       }, function(){
         setStatus("Could not save to the shared copy. Check your connection and try again.");
@@ -463,10 +465,10 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
     els.forEach(function(el, i){
       el.addEventListener("input", function(){
         var text = el.textContent;
-        var s = store(); s[i] = text; put(s);
+        var s = store(); s[el.dataset.k] = text; put(s);
         setStatus("Saving…");
         clearTimeout(timers[i]);
-        timers[i] = setTimeout(function(){ saveShared(i, text); }, 500);
+        timers[i] = setTimeout(function(){ saveShared(el.dataset.k, text); }, 500);
       });
       el.addEventListener("paste", function(e){
         e.preventDefault();
@@ -477,7 +479,7 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
 
     function listen(){
       els.forEach(function(el, i){
-        db.doc("edits/" + i).onSnapshot(function(snap){
+        db.doc("v3/" + el.dataset.k).onSnapshot(function(snap){
           if (!snap || !snap.exists) return;
           var d = snap.data();
           if (!d || typeof d.text !== "string") return;
@@ -511,7 +513,7 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
       if (!db) { location.reload(); return; }
       setStatus("Resetting…");
       Promise.all(els.map(function(el, i){
-        return Promise.resolve().then(function(){ return db.doc("edits/" + i).delete(); });
+        return Promise.resolve().then(function(){ return db.doc("v3/" + el.dataset.k).delete(); });
       })).then(function(){ location.reload(); }, function(){
         setStatus("Could not reset the shared copy. Check your access and try again.");
       });
