@@ -438,7 +438,30 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
     var KEY = "namesake-edits-v2";
     var SEL = "section p, section h2, section h3, .hero-copy .byline, .members li, .facts dd, .dl dd, footer .wrap";
     /* only plain-text elements, so no links or styled spans are flattened */
-    var els = Array.prototype.slice.call(document.querySelectorAll(SEL)).filter(function(el){ return el.children.length === 0; });
+    /* italics and bold are fine inside an editable paragraph; links and other markup are not */
+    var INLINE = ["EM", "STRONG", "I", "B"];
+    function editable(el){
+      for (var k = 0; k < el.children.length; k++) {
+        var c = el.children[k];
+        if (INLINE.indexOf(c.tagName) < 0 || c.children.length) return false;
+      }
+      return true;
+    }
+    /* keep only the allowed inline tags from saved text, with no attributes */
+    function clean(html){
+      var t = document.createElement("template");
+      t.innerHTML = html;
+      (function walk(node){
+        Array.prototype.slice.call(node.childNodes).forEach(function(c){
+          if (c.nodeType !== 1) return;
+          if (INLINE.indexOf(c.tagName) < 0) { c.replaceWith(document.createTextNode(c.textContent)); return; }
+          Array.prototype.slice.call(c.attributes).forEach(function(a){ c.removeAttribute(a.name); });
+          walk(c);
+        });
+      })(t.content);
+      return t.innerHTML;
+    }
+    var els = Array.prototype.slice.call(document.querySelectorAll(SEL)).filter(editable);
     var btn = document.getElementById("edit-toggle");
     var resetBtn = document.getElementById("edit-reset");
     var status = document.getElementById("edit-status");
@@ -449,7 +472,7 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
 
     /* show this browser's last copy at once; the shared copy replaces it when it loads */
     var saved = store();
-    els.forEach(function(el, i){ if (typeof saved[i] === "string") el.textContent = saved[i]; });
+    els.forEach(function(el, i){ if (typeof saved[i] === "string") el.innerHTML = clean(saved[i]); });
 
     function saveShared(i, text){
       if (!db) { setStatus("Saved in this browser only."); return; }
@@ -462,7 +485,7 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
 
     els.forEach(function(el, i){
       el.addEventListener("input", function(){
-        var text = el.textContent;
+        var text = el.innerHTML;
         var s = store(); s[i] = text; put(s);
         setStatus("Saving…");
         clearTimeout(timers[i]);
@@ -482,7 +505,7 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
           var d = snap.data();
           if (!d || typeof d.text !== "string") return;
           if (document.activeElement === el) return; /* don't overwrite text someone is typing */
-          el.textContent = d.text;
+          el.innerHTML = clean(d.text);
         });
       });
     }
