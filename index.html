@@ -241,7 +241,7 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
 </style>
 </head>
 <body>
-<a class="skip" href="#overview">Skip to content</a>
+<a class="skip" href="#quotes">Skip to content</a>
 <div class="edge edge-l" aria-hidden="true"></div>
 <div class="edge edge-r" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"></div>
@@ -249,7 +249,6 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
 <!-- Navigation: side rail on wide screens, top row on phones -->
 <nav class="site" aria-label="Sections">
   <ul>
-    <li><a href="#overview">Overview</a></li>
     <li><a href="#quotes">Quotes</a></li>
     <li><a href="#reflection">Reflection</a></li>
     <li><a href="#song">Song</a></li>
@@ -259,7 +258,6 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
 </nav>
 <nav class="side" aria-label="Sections, wide screens">
   <ul>
-    <li><a href="#overview">Overview</a></li>
     <li><a href="#quotes">Quotes</a></li>
     <li><a href="#reflection">Reflection</a></li>
     <li><a href="#song">Song</a></li>
@@ -282,33 +280,6 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
   </header>
 
   <div class="band" aria-hidden="true"></div>
-
-  <section id="overview" aria-labelledby="overview-title">
-    <div class="wrap">
-      <span class="wm" aria-hidden="true" lang="bn">নাম</span>
-      <p class="eyebrow">Overview <span class="bn" lang="bn">· নাম</span></p>
-      <h2 id="overview-title">Two names, one family</h2>
-      <p class="lede">The novel follows Gogol Ganguli, the American-born son of Bengali immigrants Ashoke and Ashima, as he moves between his family's inherited identity and the life he builds for himself in the United States. Lahiri writes about naming, belonging, and the quiet distance that grows between parents and children. Gogol is named after the Russian writer Nikolai Gogol, a name his father chose because of a book he was reading during a train accident.</p>
-      <dl class="facts">
-        <div><dt>Author</dt><dd>Jhumpa Lahiri</dd></div>
-        <div><dt>Published</dt><dd>Houghton Mifflin, 2003</dd></div>
-        <div><dt>Main character</dt><dd>Gogol Ganguli</dd></div>
-        <div><dt>Parents</dt><dd>Ashoke and Ashima</dd></div>
-      </dl>
-      <h3 class="sub">The group</h3>
-      <ul class="members" aria-label="Group members">
-        <li>Akki</li><li>Ram</li><li>Aaron</li><li>Josh</li><li>Matteen</li>
-      </ul>
-      <h3 class="sub">Jump to</h3>
-      <nav class="tiles" aria-label="Jump to a section">
-        <a href="#quotes"><span>01</span>Quotes</a>
-        <a href="#reflection"><span>02</span>Reflection</a>
-        <a href="#song"><span>03</span>Song</a>
-        <a href="#history"><span>04</span>History</a>
-        <a href="#works-cited"><span>05</span>Works Cited</a>
-      </nav>
-    </div>
-  </section>
 
   <!-- Scroll-driven path: Calcutta to Cambridge -->
   <div class="wrap" aria-hidden="true">
@@ -446,7 +417,7 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
 
   /* ---------- Section nav highlight (works with or without motion) ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll("nav.site a, nav.side a"));
-  var sections = ["overview","quotes","reflection","song","history","works-cited"].map(function(id){return document.getElementById(id);});
+  var sections = ["quotes","reflection","song","history","works-cited"].map(function(id){return document.getElementById(id);});
   if ("IntersectionObserver" in window) {
     var navIO = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
