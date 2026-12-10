@@ -260,16 +260,6 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
   .cursor.big{width:44px;height:44px;margin:-22px 0 0 -22px}
 }
 
-/* ---------- Edit mode ---------- */
-.edit-bar{position:fixed;right:16px;bottom:16px;z-index:70;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;max-width:calc(100vw - 32px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px;box-shadow:var(--shadow);font-family:var(--sans);font-size:.9rem}
-.edit-bar button{font:inherit;color:var(--text);background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
-.edit-bar button[aria-pressed="true"]{background:var(--accent);color:#1f2a36;border-color:var(--accent)}
-.edit-bar #edit-status{color:var(--muted);font-size:.85rem;flex-basis:100%;text-align:right}
-.edit-bar #edit-status:empty{display:none}
-[contenteditable="true"]{outline:1px dashed var(--accent);outline-offset:4px;border-radius:3px;cursor:text}
-body.editing .cursor{display:none}
-body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button{cursor:auto}
-
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -448,12 +438,6 @@ The immigration to the United States for the Gangulis showcases the shift that w
   <div class="wrap">Group 5 · The Namesake · Akki, Ram, Aaroon, Josh, Matteen</div>
 </footer>
 
-<div class="edit-bar" role="region" aria-label="Page editing">
-  <button type="button" id="edit-toggle" aria-pressed="false">Edit page</button>
-  <button type="button" id="edit-reset">Reset for everyone</button>
-  <span id="edit-status" aria-live="polite"></span>
-</div>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.150.1/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -465,93 +449,6 @@ The immigration to the United States for the Gangulis showcases the shift that w
   var isPhone = window.matchMedia("(max-width: 700px)").matches;
   var hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
   if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
-
-  /* ---------- Edit mode: anyone with edit access can rewrite the page text; edits are shared through the page database ---------- */
-  (function(){
-    var KEY = "namesake-edits-v3";
-    var SEL = "section p, section h2, section h3, .hero-copy .byline, .members li, .facts dd, .dl dd, footer .wrap";
-    /* only plain-text elements, so no links or styled spans are flattened */
-    /* each paragraph keeps the same key even when other paragraphs change */
-    Array.prototype.slice.call(document.querySelectorAll(SEL)).forEach(function(el, n){ el.dataset.k = n; });
-    var els = Array.prototype.slice.call(document.querySelectorAll(SEL)).filter(function(el){ return el.children.length === 0; });
-    var btn = document.getElementById("edit-toggle");
-    var resetBtn = document.getElementById("edit-reset");
-    var status = document.getElementById("edit-status");
-    var editing = false, db = null, timers = {};
-    function setStatus(t){ status.textContent = t; }
-    function store(){ try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ return {}; } }
-    function put(obj){ try { localStorage.setItem(KEY, JSON.stringify(obj)); return true; } catch(e){ return false; } }
-
-    /* show this browser's last copy at once; the shared copy replaces it when it loads */
-    var saved = store();
-    els.forEach(function(el, i){ if (typeof saved[el.dataset.k] === "string") el.textContent = saved[el.dataset.k]; });
-
-    function saveShared(k, text){
-      if (!db) { setStatus("Saved in this browser only."); return; }
-      Promise.resolve().then(function(){ return db.doc("v3/" + k).set({ text: text }); }).then(function(){
-        setStatus("Saved.");
-      }, function(){
-        setStatus("Could not save to the shared copy. Check your connection and try again.");
-      });
-    }
-
-    els.forEach(function(el, i){
-      el.addEventListener("input", function(){
-        var text = el.textContent;
-        var s = store(); s[el.dataset.k] = text; put(s);
-        setStatus("Saving…");
-        clearTimeout(timers[i]);
-        timers[i] = setTimeout(function(){ saveShared(el.dataset.k, text); }, 500);
-      });
-      el.addEventListener("paste", function(e){
-        e.preventDefault();
-        var t = (e.clipboardData || window.clipboardData).getData("text/plain");
-        document.execCommand("insertText", false, t);
-      });
-    });
-
-    function listen(){
-      els.forEach(function(el, i){
-        db.doc("v3/" + el.dataset.k).onSnapshot(function(snap){
-          if (!snap || !snap.exists) return;
-          var d = snap.data();
-          if (!d || typeof d.text !== "string") return;
-          if (document.activeElement === el) return; /* don't overwrite text someone is typing */
-          el.textContent = d.text;
-        });
-      });
-    }
-
-    var unavailable = "Shared editing is unavailable here. Edits stay in this browser.";
-    Promise.resolve(window.claude && typeof window.claude.use === "function" ? window.claude.use("db") : null)
-      .then(function(d){
-        if (!d) { setStatus(unavailable); return; }
-        db = d;
-        listen();
-      }, function(){ setStatus(unavailable); });
-
-    function setEditing(on){
-      editing = on;
-      document.body.classList.toggle("editing", on);
-      els.forEach(function(el){ el.contentEditable = on ? "true" : "false"; });
-      btn.textContent = on ? "Done editing" : "Edit page";
-      btn.setAttribute("aria-pressed", on ? "true" : "false");
-      setStatus(on ? "Click any paragraph to change it." : "");
-    }
-    btn.addEventListener("click", function(){ setEditing(!editing); });
-
-    /* clears the shared copy for everyone, then reloads to the original text */
-    resetBtn.addEventListener("click", function(){
-      try { localStorage.removeItem(KEY); } catch(e){}
-      if (!db) { location.reload(); return; }
-      setStatus("Resetting…");
-      Promise.all(els.map(function(el, i){
-        return Promise.resolve().then(function(){ return db.doc("v3/" + el.dataset.k).delete(); });
-      })).then(function(){ location.reload(); }, function(){
-        setStatus("Could not reset the shared copy. Check your access and try again.");
-      });
-    });
-  })();
 
   /* ---------- Section nav highlight (works with or without motion) ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll("nav.site a, nav.side a"));
