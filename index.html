@@ -248,6 +248,18 @@ section{overflow:hidden}
 .hero-cue{display:flex;flex-direction:column;align-items:center;gap:10px}
 .hero-cue::after{content:"";width:1px;height:38px;background:linear-gradient(var(--accent),transparent);animation:cue 2.4s ease-in-out infinite}
 
+/* ---------- Photos ---------- */
+.gallery{display:grid;gap:18px;grid-template-columns:1fr;margin-top:24px}
+@media (min-width:760px){.gallery{grid-template-columns:repeat(3,1fr)}}
+.gallery figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.gallery img{display:block;width:100%;height:210px;object-fit:cover}
+.gallery figcaption{padding:14px 16px 16px;font-size:.88rem;color:var(--muted);line-height:1.5}
+.gallery figcaption strong{display:block;font-family:var(--serif);font-size:1.05rem;color:var(--text);margin-bottom:4px}
+.gallery figcaption a,.photo figcaption a{color:var(--accent-ink)}
+.photo{margin:20px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{padding:10px 14px 12px;font-size:.85rem;color:var(--muted)}
+
 /* ---------- Footer ---------- */
 footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
 
@@ -276,6 +288,7 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
 <!-- Navigation: side rail on wide screens, top row on phones -->
 <nav class="site" aria-label="Sections">
   <ul>
+    <li><a href="#places">Places</a></li>
     <li><a href="#quotes">Quotes</a></li>
     <li><a href="#reflection">Reflection</a></li>
     <li><a href="#song">Song</a></li>
@@ -285,6 +298,7 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
 </nav>
 <nav class="side" aria-label="Sections, wide screens">
   <ul>
+    <li><a href="#places">Places</a></li>
     <li><a href="#quotes">Quotes</a></li>
     <li><a href="#reflection">Reflection</a></li>
     <li><a href="#song">Song</a></li>
@@ -323,6 +337,28 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
       </svg>
     </div>
   </div>
+
+  <!-- ============ PLACES AND PEOPLE ============ -->
+  <section id="places" aria-labelledby="places-title">
+    <div class="wrap">
+      <p class="eyebrow">Places and people</p>
+      <h2 id="places-title">Where the story happens</h2>
+      <div class="gallery">
+        <figure>
+          <img src="images/howrah-kolkata.jpg" alt="The Howrah Bridge spanning the Hooghly River in Kolkata" loading="lazy">
+          <figcaption><strong>Calcutta</strong>The Howrah Bridge over the Hooghly River. Photo by Sukalyanc, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:River_Ganga_with_Howrah_bridge_in_the_backdrop.jpg" rel="noopener">Wikimedia Commons</a>.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/cambridge-skyline.jpg" alt="Panoramic view of the Cambridge, Massachusetts skyline" loading="lazy">
+          <figcaption><strong>Cambridge, Massachusetts</strong>Panorama of the skyline. Photo by King of Hearts, CC BY-SA 4.0, via <a href="https://commons.wikimedia.org/wiki/File:Cambridge_skyline_November_2016_panorama.jpg" rel="noopener">Wikimedia Commons</a>.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/jhumpa-lahiri.jpg" alt="Portrait photo of Jhumpa Lahiri" loading="lazy">
+          <figcaption><strong>Jhumpa Lahiri</strong>Photo by Carlo Benini, CC BY-SA 3.0, via <a href="https://commons.wikimedia.org/wiki/File:Jhumpa_Lahiri_Mantova.jpg" rel="noopener">Wikimedia Commons</a>.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <!-- ============ QUOTES ============ -->
   <section id="quotes" aria-labelledby="quotes-title">
@@ -404,7 +440,11 @@ footer{padding:48px 0 70px;text-align:center;color:var(--muted);font-size:.9rem;
       <div class="panel">
         <span class="wm" aria-hidden="true" lang="bn">ইতিহাস</span>
       <p class="eyebrow">Historical context <span class="bn" lang="bn">· ইতিহাস</span></p>
-        <h2 id="history-title">The Immigration and Nationality Act of 1965</h2><a class="video-link" href="https://www.loc.gov/item/2021689904/" rel="noopener">
+        <h2 id="history-title">The Immigration and Nationality Act of 1965</h2>
+        <figure class="photo">
+          <img src="images/lbj-signing.jpg" alt="President Lyndon B. Johnson signing the Immigration and Nationality Act" loading="lazy">
+          <figcaption>President Lyndon B. Johnson signs the Immigration and Nationality Act, October 3, 1965. LBJ Library photo by Yoichi Okamoto, public domain, via <a href="https://commons.wikimedia.org/wiki/File:President_Lyndon_B._Johnson_Signing_of_the_Immigration_Act_of_1965_(02)_-_restoration1.jpg" rel="noopener">Wikimedia Commons</a>.</figcaption>
+        </figure><a class="video-link" href="https://www.loc.gov/item/2021689904/" rel="noopener">
           <strong>Watch the Library of Congress video</strong>
           <span>https://www.loc.gov/item/2021689904/</span>
         </a>
@@ -452,7 +492,7 @@ The immigration to the United States for the Gangulis showcases the shift that w
 
   /* ---------- Section nav highlight (works with or without motion) ---------- */
   var links = Array.prototype.slice.call(document.querySelectorAll("nav.site a, nav.side a"));
-  var sections = ["quotes","reflection","song","history","works-cited"].map(function(id){return document.getElementById(id);});
+  var sections = ["places","quotes","reflection","song","history","works-cited"].map(function(id){return document.getElementById(id);});
   if ("IntersectionObserver" in window) {
     var navIO = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
