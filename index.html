@@ -197,6 +197,19 @@ footer{background:var(--paper-2);border-top:3px solid var(--caramel)}
   background-size:46px 46px;
   background-position:top left,top right,bottom left,bottom right;
 }
+
+.video-container {
+    max-width: 600px;
+    margin: 24px auto;
+}
+
+.video-container iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
 .quote::after,.card::after{display:none}
 .panel{padding:clamp(34px,5vw,50px)}
 .panel{background-color:color-mix(in srgb,var(--card) 88%,var(--camel))}
@@ -333,7 +346,7 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
         <blockquote class="reveal-words">“To travel without moving an inch.”</blockquote>
         <p class="cite">(Lahiri <span class="page">16</span>)</p>
         <div class="analysis">
-          <p>In this line, Lahiri uses a paradox, specific syntax, and contrasting diction. This overall creates a deep, large theme and idea to provide complexity, making it seem like a simpler meaning when, in reality, it holds a much deeper, larger idea. There is a contradiction between "travel" and "without moving an inch", and this specifically captures how Gogol and his family live beyond the home they share, living completely different lives. Ashoke referencing to his grandfather’s wisdom helps these cultural values are passed from each generation onto the next. Lahiri keeps the syntax plain and the sentences brief, powerfully showcasing and indicating the simplicity throughout the book when discussing the various characters. This ultimately showcases the small connection between Ashoke and Gogol, demonstrating how families can discover their past identities and reconnect with older roots and background through stories and reading.
+          <p>In this line, Lahiri uses a paradox, specific syntax, and contrasting diction. This overall creates a deep, large theme and idea to provide complexity, making it seem like a simpler meaning when, in reality, it holds a much deeper, larger idea. There is a contradiction between "travel" and "without moving an inch", and this specifically captures how Gogol and his family live beyond the home they share, living completely different lives. Ashoke referencing to his grandfather’s wisdom helps these cultural values are passed from each generation onto the next. Lahiri keeps the syntax plain and the sentences brief, powerfully showcasing and indicating the simplicity throughout the book when discussing the various characters. This ultimately showcases the connection between Ashoke and Gogol, demonstrating how families can discover their past identities and reconnect with older roots and background through stories and reading.
 </p>
         </div>
       </article>
@@ -358,7 +371,7 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
       <div class="cards">
         <article class="card">
           <p class="who">Comment 1 <span class="bn" lang="bn">· মন্তব্য</span></p>
-          <p>Gogol’s overall hatred towards his name shows how a name can feel like just a simple decision his parents made. However, once he fully realizes that his name came from a book that saved his father’s life, he begins to embrace it instead of shying away from it, not treating it as a burden. This change gradually builds and creates a stronger appreciation for the name and his parents in the end, when he finally begins reading the collection of Nikolai Gogol’s short stories given by his father. This overall theme at the end of the book demonstrates clearly that having a new identity does not mean that one has to completely abandon one's past identity.</p>
+          <p>Gogol’s overall hatred towards his name shows how a name can feel like just a simple decision his parents made. However, once he fully realizes that his name came from a book that saved his father’s life, he begins to embrace it instead of shying away from it, not treating it as a burden. This change gradually builds and creates a stronger appreciation for the name and his parents in the end, when he finally begins reading the collection of Nikolai Gogol’s short stories given by his father. This overall theme at the end of the book demonstrates clearly that having a new identity does not mean that one has to completely abandon one's past identity..</p>
         </article>
         <article class="card">
           <p class="who">Comment 2 <span class="bn" lang="bn">· মন্তব্য</span></p>
@@ -374,15 +387,13 @@ body.has-cursor.editing,body.has-cursor.editing a,body.has-cursor.editing button
   </section>
 
   <!-- ============ SONG ============ -->
-  <section>
+  <div class="video-container">
     <iframe
-      width="100%"
-      height="315"
-      src="https://www.youtube.com/embed/ewRjZoRtu0Y"
-      title="M.I.A. - Paper Planes"
-      allowfullscreen>
+        src="https://www.youtube.com/embed/ewRjZoRtu0Y"
+        title="M.I.A. - Paper Planes"
+        allowfullscreen>
     </iframe>
-  </section>
+</div>
   
   <section id="song" class="ambient" aria-labelledby="song-title">
     <div class="wrap">
